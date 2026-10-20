@@ -96,32 +96,32 @@ const checkMessage = document.getElementById("message");
 const checkForm = document.getElementById("loginForm");
 
 
-// Kiểm tra Email
+// check Email
 function isValidEmail(value) {
   return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(value);
 }
 
 
-// Kiểm tra Mobile
+// check Mobile
 function isValidMobile(value) {
   return /^\+?[0-9]{9,15}$/.test(value);
 }
 
 
-// Kiểm tra ô 1: Email hoặc Mobile
+// check cell 1: Email or Mobile
 function isValidAccount1(value) {
   return isValidEmail(value) || isValidMobile(value);
 }
 
 
-// Kiểm tra toàn bộ form
+// check form
 function checkInputs() {
 
   let account1 = checkAccount1.value.trim();
   let account2 = checkAccount2.value.trim();
 
 
-  // Không nhập gì
+  // not input
   if (!account1 && !account2) {
     checkButton.disabled = true;
     checkMessage.textContent = "";
@@ -129,7 +129,7 @@ function checkInputs() {
   }
 
 
-  // Ô 1 bỏ trống
+  // cell 1 empty
   if (!account1) {
     checkButton.disabled = true;
     checkMessage.textContent =
@@ -138,7 +138,7 @@ function checkInputs() {
   }
 
 
-  // Ô 1 sai định dạng
+  // cell 1 fail valid
   if (!isValidAccount1(account1)) {
     checkButton.disabled = true;
     checkMessage.textContent =
@@ -147,7 +147,7 @@ function checkInputs() {
   }
 
 
-  // Ô 2 bỏ trống
+  // cell 2 empty
   if (!account2) {
     checkButton.disabled = true;
     checkMessage.textContent =
@@ -156,7 +156,7 @@ function checkInputs() {
   }
 
 
-  // Ô 2 dưới 6 ký tự
+  // cell 2 be at least 6 characters
   if (account2.length < 6) {
     checkButton.disabled = true;
     checkMessage.textContent =
@@ -165,7 +165,7 @@ function checkInputs() {
   }
 
 
-  // Cả 2 đều hợp lệ
+  // both OK
   checkButton.disabled = false;
   checkMessage.textContent = "";
 
@@ -176,8 +176,8 @@ function checkInputs() {
 // Ô 1
 checkAccount1.addEventListener("input", function() {
 
-  // Không cho ký tự có dấu
-  // Cho phép ký tự dùng cho email / số điện thoại
+  // 
+  // character email / số điện thoại
   this.value = this.value.replace(
     /[^A-Za-z0-9@._%+\-]/g,
     ""
@@ -187,10 +187,10 @@ checkAccount1.addEventListener("input", function() {
 });
 
 
-// Ô 2
+// cell 2
 checkAccount2.addEventListener("input", function() {
 
-  // Không cho ký tự có dấu
+  // 
   this.value = this.value.replace(
     /[^A-Za-z0-9._\-]/g,
     ""
@@ -200,7 +200,7 @@ checkAccount2.addEventListener("input", function() {
 });
 
 
-// Kiểm tra lần cuối khi bấm Log In
+// check Log In
 checkForm.addEventListener("submit", function(event) {
 
   if (!checkInputs()) {
@@ -211,7 +211,7 @@ checkForm.addEventListener("submit", function(event) {
 });
 
 
-// Ban đầu khóa nút
+// block button
 checkButton.disabled = true;
 </script>
 
