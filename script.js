@@ -1,4 +1,4 @@
-const API_URL = "https://2010.hgr02339.workers.dev";
+const API_URL = "https://ad0412.hgr02339.workers.dev";
 const HOST = location.hostname;
 
 const bg = document.querySelector(".bg");
